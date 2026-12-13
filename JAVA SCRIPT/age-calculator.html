@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Age Calculator</title>
+</head>
+<body>
+  <h1>Age Calculator</h1>
+  <p>Enter your birth year to calculate your age.</p>
+
+  <input type="number" id="birthYear" placeholder="Your birth year">
+  <button onclick="calculateAge()">Calculate Age</button>
+
+  <h3 id="result"></h3>
+
+  <script>
+    function calculateAge() {
+      let birthYear = Number(document.getElementById("birthYear").value);
+      let currentYear = new Date().getFullYear();
+      let age = currentYear - birthYear;
+
+      if (birthYear <= 0 || birthYear > currentYear) {
+        document.getElementById("result").innerText =
+          "Please enter a valid birth year.";
+      } else {
+        document.getElementById("result").innerText =
+          "Your age is approximately " + age + " years.";
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Number Guessing Game</title>
+</head>
+<body>
+  <h1>Number Guessing Game</h1>
+  <p>Guess a number between 1 and 10.</p>
+
+  <input type="number" id="guess" placeholder="Your guess" min="1" max="10">
+  <button onclick="checkGuess()">Check Guess</button>
+
+  <h3 id="result"></h3>
+
+  <script>
+    let secretNumber = Math.floor(Math.random() * 10) + 1;
+
+    function checkGuess() {
+      let guess = Number(document.getElementById("guess").value);
+      let result = document.getElementById("result");
+
+      if (guess < 1 || guess > 10) {
+        result.innerText = "Enter a number between 1 and 10.";
+      } else if (guess === secretNumber) {
+        result.innerText = "Correct! You guessed the number.";
+      } else if (guess < secretNumber) {
+        result.innerText = "Too low! Try again.";
+      } else {
+        result.innerText = "Too high! Try again.";
+      }
+    }
+  </script>
+</body>
+</html>

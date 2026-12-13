@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Percentage Calculator</title>
+</head>
+<body>
+  <h1>Percentage Calculator</h1>
+  <p>Enter your obtained marks and total marks.</p>
+
+  <input type="number" id="obtained" placeholder="Obtained marks">
+  <input type="number" id="total" placeholder="Total marks">
+  <button onclick="calculatePercentage()">Calculate Percentage</button>
+
+  <h3 id="result"></h3>
+
+  <script>
+    function calculatePercentage() {
+      let obtained = Number(document.getElementById("obtained").value);
+      let total = Number(document.getElementById("total").value);
+
+      if (total <= 0) {
+        document.getElementById("result").innerText =
+          "Please enter a valid total marks value.";
+      } else {
+        let percentage = (obtained / total) * 100;
+        document.getElementById("result").innerText =
+          "Percentage: " + percentage.toFixed(2) + "%";
+      }
+    }
+  </script>
+</body>
+</html>
